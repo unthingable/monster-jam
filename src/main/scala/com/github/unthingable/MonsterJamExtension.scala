@@ -134,9 +134,11 @@ class MonsterJamExtension(val definition: MonsterJamExtensionDefinition, val hos
       import java.time.{Instant, ZoneId}
       import java.time.format.DateTimeFormatter
       val dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS").withZone(ZoneId.systemDefault())
-      printer = util.Printer(s =>
-        host.println(s)
-        java.lang.System.out.println(if s.nonEmpty then s"MJ ${dtf.format(Instant.now())} " + s else "")
+      printer = util.Printer(
+        s =>
+          host.println(s)
+          java.lang.System.out.println(if s.nonEmpty then s"MJ ${dtf.format(Instant.now())} " + s else ""),
+        (task, delay) => host.scheduleTask(task, delay),
       )
       Util.println = printer.println
     else Util.println = _ => ()
@@ -188,8 +190,7 @@ class MonsterJamExtension(val definition: MonsterJamExtensionDefinition, val hos
   end initOsc
 
   override def exit(): Unit =
-    printer match
-      case p: util.Printer => p.timer.stop()
+    if printer != null then printer.stop()
 
     getHost.showPopupNotification("MonsterJam Exited")
 

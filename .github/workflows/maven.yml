@@ -19,7 +19,7 @@ jobs:
         java-version: '21'
         distribution: 'temurin'
     - name: Build with Maven
-      run: mvn -B package --file pom.xml
+      run: mvn -B -P '!dev-build-info' package --file pom.xml
 
     - name: Create release and upload artifact
       env:

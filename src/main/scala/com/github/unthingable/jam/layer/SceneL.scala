@@ -240,7 +240,7 @@ trait SceneL:
       if pageMatrix.isOn then ext.events.eval("sceneL release")(pageMatrix.deactivateEvent*)
 
       if pressedAt.exists(instant =>
-          instant.plusMillis(400).isAfter(Instant.now()) || pageMatrix.modeBindings.hasOperatedAfter(instant)
+          instant.plusMillis(400).isAfter(Instant.now()) && !pageMatrix.modeBindings.hasOperatedAfter(instant)
         )
       then cycle()
 

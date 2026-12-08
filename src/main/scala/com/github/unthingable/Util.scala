@@ -5,7 +5,6 @@ import com.bitwig.extension.controller.api.Bank
 import com.bitwig.extension.controller.api.ObjectProxy
 import com.github.unthingable.jam.surface.JamColor.JamColorBase.*
 
-import java.awt.event.ActionEvent
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.ObjectInputStream
@@ -13,10 +12,8 @@ import java.io.ObjectOutputStream
 import java.nio.ByteBuffer
 import java.time.Duration
 import java.time.Instant
-import javax.swing.Timer
 import scala.annotation.targetName
 import scala.collection.IndexedSeqView
-import scala.collection.mutable
 import scala.deriving.Mirror
 import scala.util.Try
 
@@ -47,9 +44,6 @@ transparent trait Util extends Math:
     def forindex(f: (A, Int) => Unit): S[A] =
       seq.zipWithIndex.foreach(f.tupled)
       seq
-
-  def toColor(color: java.awt.Color): Color =
-    Color.fromRGBA(color.getRed, color.getGreen, color.getBlue, color.getAlpha)
 
   case class Timed[A](value: A, instant: Instant)
 
@@ -141,21 +135,6 @@ object Util extends Util:
 
   inline def popup(s: String)(using ext: MonsterJamExt): Unit =
     ext.host.showPopupNotification(s)
-
-  private val timers: mutable.Map[String, Timer] = mutable.HashMap.empty[String, Timer]
-
-  def wait(ms: Int, key: String, f: () => Unit): Unit =
-    timers.get(key) match
-      case None =>
-        val timer = new Timer(
-          ms,
-          (_: ActionEvent) =>
-            f()
-            timers.remove(key)
-        )
-        timer.setRepeats(false)
-        timers.update(key, timer)
-      case Some(timer) => timer.restart()
 
   inline def timed[A](msg: String)(f: => A): A =
     val now    = Instant.now()

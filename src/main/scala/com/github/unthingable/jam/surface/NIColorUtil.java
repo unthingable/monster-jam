@@ -1,6 +1,5 @@
 package com.github.unthingable.jam.surface;
 
-import java.awt.Color;
 import java.util.Hashtable;
 import java.util.Map;
 
@@ -121,12 +120,25 @@ public class NIColorUtil {
       return color;
    }
 
-   private static Hsb rgbToHsb(final int rv, final int gv, final int bv) {
-      float[] hsbValues = new float[3];
-      Color.RGBtoHSB(rv, gv, bv, hsbValues);
-      int hr = Math.round(hsbValues[0] * 15) + 1;
-      int hg = Math.round(hsbValues[1] * 15);
-      int hb = Math.round(hsbValues[2] * 15);
+   static Hsb rgbToHsb(final int rv, final int gv, final int bv) {
+      final int max = Math.max(rv, Math.max(gv, bv));
+      final int min = Math.min(rv, Math.min(gv, bv));
+      final float brightness = (float) max / 255.0f;
+      final float saturation = max == 0 ? 0.0f : (float) (max - min) / (float) max;
+      float hue = 0.0f;
+      if (saturation != 0.0f) {
+         final float red = (float) (max - rv) / (float) (max - min);
+         final float green = (float) (max - gv) / (float) (max - min);
+         final float blue = (float) (max - bv) / (float) (max - min);
+         if (rv == max) hue = blue - green;
+         else if (gv == max) hue = 2.0f + red - blue;
+         else hue = 4.0f + green - red;
+         hue /= 6.0f;
+         if (hue < 0.0f) hue += 1.0f;
+      }
+      int hr = Math.round(hue * 15) + 1;
+      int hg = Math.round(saturation * 15);
+      int hb = Math.round(brightness * 15);
       return new Hsb(hr, hg, hb);
    }
 
