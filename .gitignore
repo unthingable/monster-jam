@@ -2,7 +2,17 @@
 .idea/
 .settings/
 .vscode/
+.bloop/
 target/
+/out/
+/hs_err_pid*.log
+*.class
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.claude/memory/
+CLAUDE.local.md
+CLAUDE.md.bak
 .DS_Store
 .lsp/
 .metals/

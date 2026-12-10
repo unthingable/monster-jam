@@ -29,8 +29,8 @@ transparent trait TrackedState(val selectedClipTrack: CursorTrack, val stateStor
   private val stateCache            = mutable.HashMap.empty[TrackId, SeqState]
 
   ext.application.projectName().addValueObserver(_ => restoreState())
-  selectedClipTrack.position.addValueObserver(pos =>
-    val tid = tracker.idForPosition(pos)
+  selectedClipTrack.channelId().addValueObserver(id =>
+    val tid = Option(id).filter(_.nonEmpty).map(TrackId(_))
     _tid = tid
     updateState(tid)
   )

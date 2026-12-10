@@ -587,6 +587,26 @@ After changing preferences it may be necessary to reinitialize the extension (tu
 
 # Changelog
 
+## 9.5
+
+* Fixed step sequencer settings sometimes failing to restore when track IDs arrive late
+
+## 9.4
+
+* Fixed crashes on Bitwig 6.2 caused by unavailable Swing timer and AWT color classes
+* Fixed extension shutdown when verbose logging is disabled
+* Fixed SONG hold page navigation cycling the Scene/SuperScene mode on release
+* Known limitation: sequencer state restoration and legacy state migration can be unreliable during project loading or switching; further safeguards are under investigation
+
+## 9.3
+
+* **Dual ports**: added secondary MIDI input for all hardware controls, enabling side-by-side use with NI Maschine software
+* Fixed strip values missing on mirror port during return-from-host
+* Fixed meters showing fader values instead of levels after return-from-host in DUAL mode
+* Fixed sysex handler to work from non-controller threads
+* Dev build numbering in Maven output and extension log
+* Integration tests: auto-activate audio engine in health check
+
 ## 9.2
 
 * **Stop all clips**: **SHIFT+MUTE** stops all playing clips on visible tracks
